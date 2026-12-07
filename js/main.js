@@ -77,12 +77,11 @@
   const gLink = (c) => `gallery.html?c=${c.slug}`;
   const curSlug = page === "gallery" ? new URLSearchParams(location.search).get("c") : null;
   const card = (c) => `<a class="card reveal" href="${gLink(c)}"><div class="frame r-tall"${c.coverPos || c.coverZoom || c.coverOrigin ? ` style="${c.coverPos ? `--pos:${esc(c.coverPos)};` : ""}${c.coverZoom ? `--zoom:${Number(c.coverZoom) || 1};` : ""}${c.coverOrigin ? `--origin:${esc(c.coverOrigin)};` : ""}"` : ""}>${pic(coverOf(c), c.title)}</div><div class="card-title">${esc(c.title)}</div></a>`;
-  // Stories grid followed by the other galleries; used on Home and Portfolio.
+  // Stories grid, then Black and White, Nature, Portraits as their own categories (no heading); used on Home and Portfolio.
   const workBlocks = () => `
     <div class="wrap section-head" id="stories"><h2 class="h-lg reveal">Stories</h2></div>
     <div class="wrap cat-grid">${stories.map(card).join("")}</div>
-    <div class="wrap section-head" id="collections"><h2 class="h-lg reveal">Collections</h2></div>
-    <div class="wrap cat-grid">${others.map(card).join("")}</div>`;
+    <div class="wrap cat-grid cat-solo">${others.map(card).join("")}</div>`;
   const igIcon = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>`;
 
   // ---------- header + menu + footer ----------
@@ -99,7 +98,7 @@
           <a href="portfolio.html"${cur("portfolio")}>Work</a>
           <div class="drop-panel">
             <span class="drop-label">Stories</span>${stories.map(gItem).join("")}
-            <span class="drop-label">Collections</span>${others.map(gItem).join("")}
+            <span class="drop-sep"></span>${others.map(gItem).join("")}
           </div>
         </div>
         <a href="about.html"${cur("about")}>About</a>
@@ -203,8 +202,8 @@
 
     portfolio() {
       main.innerHTML = `
-        <div class="wrap page-head"><span class="eyebrow">Portfolio</span><h1 class="h-xl">Selected work</h1></div>
-        <div class="work" style="padding-top:0">${workBlocks()}</div>`;
+        <h1 class="sr-only">Work</h1>
+        <div class="work">${workBlocks()}</div>`;
     },
 
     gallery() {
@@ -214,6 +213,9 @@
       const prev = shown[(i - 1 + shown.length) % shown.length];
       const next = shown[(i + 1) % shown.length];
       document.title = `${c.title} · ${S.name}`;
+      // colors: { bg, ink, soft } in site-data.js gives this gallery its own page colours.
+      if (c.colors) [["--bg", c.colors.bg], ["--ink", c.colors.ink], ["--line", c.colors.ink], ["--ink-soft", c.colors.soft || c.colors.ink]]
+        .forEach(([k, v]) => v && document.body.style.setProperty(k, v));
       const grid = c.layout === "grid";
       const masonry = c.layout === "masonry";
       // include: ["sahara"] adds another gallery's photos as a new group at the end; its photo 1 becomes the group's header.
@@ -246,7 +248,7 @@
       let n = opening ? 1 : 0;
       const item = (x) => `<button class="reveal" data-i="${n++}" aria-label="Open photo ${n}"><div class="frame" ${x.p ? "" : `style="aspect-ratio:${x.por ? "2/3" : "3/2"}"`}>${pic(x.p, `${c.title} ${n}`)}</div></button>`;
       main.innerHTML = `
-        <div class="wrap page-head"><span class="eyebrow">${c.story ? "Story" : "Collection"}</span><h1 class="h-xl">${esc(c.title)}</h1>${c.intro ? `<p class="intro">${esc(c.intro)}</p>` : ""}</div>
+        <div class="wrap page-head">${c.story ? `<span class="eyebrow">Story</span>` : ""}<h1 class="h-xl">${esc(c.title)}</h1>${c.intro ? `<p class="intro">${esc(c.intro)}</p>` : ""}</div>
         ${opening ? `<div class="opening"><button data-i="0" aria-label="Open photo 1"><div class="frame">${pic(opening, `${c.title} 1`, true)}</div></button></div>` : ""}
         ${masonry ? `<div class="masonry"></div>` : grid ? gridRows(rest, c.title, n) : `<div class="ed">
           ${rows.map((r) => r.type === "trip"
@@ -314,6 +316,9 @@
   // Files with "header" in the name (e.g. 13_header.jpg) are shown large, alone in their own row,
   // splitting the wall into groups. Hovering a photo in one group fades the other groups.
   // chapters: ["First", "Second"] puts a subtitle above each group in order (or { title, text } for a short text too).
+  // Chapter subtitle that slides sideways in an endless loop: two identical halves, the track moves by one half.
+  function ticker(t) { const half = `<span class="t-half">${Array(6).fill(`<span>${esc(t)}</span><span class="t-dot">·</span>`).join("")}</span>`;
+    return `<h2 class="h-lg m-ticker" aria-label="${esc(t)}"><span class="t-track" aria-hidden="true">${half}${half}</span></h2>`; };
   function masonryLayout(box, photos, title, start, below, chapters = {}, fixed = null, rowsBy = {}) {
     const count = () => (innerWidth > 900 ? 3 : innerWidth > 520 ? 2 : 1);
     const isHeader = (p) => p && (p.hdr || /header/i.test(String(p.n)));
@@ -364,7 +369,7 @@
         // chapters: a list in group order (["…", "…"] or [{ title, text }]), or keyed by header file name
         const raw = isHeader(p) && (Array.isArray(chapters) ? chapters[groups.length - 1] : chapters[String(p.n)]);
         const ch = typeof raw === "string" ? { title: raw } : raw;
-        if (ch && (ch.title || ch.text)) groups[groups.length - 1].html += `<div class="m-chapter">${ch.title ? `<h2 class="h-lg">${esc(ch.title)}</h2>` : ""}${ch.text ? `<p class="small">${esc(ch.text)}</p>` : ""}</div>`;
+        if (ch && (ch.title || ch.text)) groups[groups.length - 1].html += `<div class="m-chapter">${ch.title ? ticker(ch.title) : ""}${ch.text ? `<p class="small">${esc(ch.text)}</p>` : ""}</div>`;
         if (isHeader(p)) groups[groups.length - 1].html += `<div class="m-wide">${button(i, "", true)}</div>`;
         else part.push(i);
       });

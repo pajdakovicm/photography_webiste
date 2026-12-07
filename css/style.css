@@ -92,6 +92,8 @@ section { padding: clamp(70px, 9vw, 140px) 0; }
 .drop-panel a:hover, .drop-panel a[aria-current="page"] { opacity: .55; }
 .drop-label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
 .drop-label:first-child { margin-top: 0; }
+.drop-sep { display:block; height:1px; background: var(--line); opacity:.25; margin: 10px 0 4px; }
+.cat-grid.cat-solo { margin-top: clamp(40px,5vw,80px); }
 
 /* Home: header sits on top of the opening photo. */
 body[data-page="home"] .site-header { position: absolute; top: 0; left: 0; right: 0; color: var(--hero-ink, #fff); }
@@ -338,3 +340,16 @@ body[data-page="home"] .site-footer .foot-mail:hover, body[data-page="portfolio"
   .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
+body[data-page="portfolio"] main > .work { padding-top: clamp(28px,4vw,64px) }
+body[data-page="gallery"] .page-head .h-xl { font-size: clamp(30px, 3.2vw, 52px); letter-spacing: -.02em; }
+/* Chapter subtitles slide sideways in a loop (ticker). Speed: change 40s. */
+.m-chapter { overflow: hidden; }
+.m-ticker { white-space: nowrap; overflow: hidden; }
+.m-ticker .t-track { display: inline-flex; animation: ticker 40s linear infinite; }
+.m-ticker .t-half { display: inline-flex; gap: .45em; padding-right: .45em; }
+.m-ticker .t-dot { opacity: .45; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .m-ticker .t-track { animation: none; } }
+.m-chapter:has(.m-ticker) { padding-left: 0; padding-right: 0; }   /* ticker runs edge to edge */
+/* Ticker subtitles: smaller, in capitals. */
+.m-ticker { font-size: clamp(20px, 2vw, 32px); text-transform: uppercase; letter-spacing: .04em; }

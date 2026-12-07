@@ -68,6 +68,7 @@ window.SITE = {
   // below: { 15: 12 } = with layout "masonry", file 15.jpg sits directly under file 12.jpg.
   // swap: [["119", "17"]] = files 119.jpg and 17.jpg change places.
   // columns: [[left...], [middle...], [right...]] = exactly which photos go in which column (like Black and White).
+  // colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" } = this gallery's own background, text and soft-text colours (like Zambia and Morocco).
   // hidden: true = not in the menu or on the Work page (Sahara is shown inside Morocco instead).
   // include: ["sahara"] = add another gallery's photos as an extra group at the end (like Morocco).
   // chapters: ["First", "Second"] = subtitle above each group that starts with a header photo, in order (like Morocco).
@@ -76,9 +77,13 @@ window.SITE = {
   // large, alone in a row (like Morocco); leave it out for the staggered editorial layout.
   // "slug" is used in the URL (no spaces or accents). "intro" is an optional short text above the photos.
   categories: [
-    { slug: "zambia",          title: "Zambia",          story: true, layout: "masonry", intro: "", cover: "3", coverPos: "16% 50%", photos: Array(9).fill("") },
+    { slug: "zambia",          title: "Zambia",          story: true, layout: "masonry", intro: "", cover: "3", coverPos: "16% 50%", photos: Array(9).fill(""),
+      // Page colours: wheat, like the Home, Work, About and Contact pages.
+      colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" } },
     { slug: "sahara",          title: "Sahara",          story: true, hidden: true, intro: "", cover: "", photos: Array(9).fill("") },
     { slug: "morocco",         title: "Morocco",         story: true, layout: "masonry", below: { "119": "16" }, include: ["sahara"], intro: "", cover: "6", coverPos: "63% 50%", photos: Array(9).fill(""),
+      // Page colours: wheat, like the Home, Work, About and Contact pages.
+      colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" },
       // Subtitle above each group, in order: group 1 starts at 1_header, group 2 at 13_header,
       // group 3 is the Sahara gallery (include: ["sahara"]), with its photo 1 large. For a short line under a subtitle, write
       // { title: "Life in the desert", text: "Your text" } instead of just the words.
@@ -88,6 +93,8 @@ window.SITE = {
         "Berber family",
       ] },
     { slug: "prague",          title: "Prague",          story: true, layout: "masonry", intro: "", cover: "header_2", coverPos: "43% 50%", photos: Array(9).fill(""),
+      // Page colours: white, which suits the cool winter river photos.
+      colors: { bg: "#ffffff", ink: "#2b2119", soft: "#5a4a3c" },
       // Two groups: the river and its birds, then the streets. Each starts with its header photo.
       order: [
         "header_1",
@@ -96,11 +103,17 @@ window.SITE = {
         "header_2",
         "DSC01673", "DSC01702",
       ] },
-    { slug: "lisbon",          title: "Lisbon",          story: true, layout: "masonry", intro: "", cover: "", coverPos: "17% 50%", coverZoom: 1.15, coverOrigin: "50% 0%", photos: Array(9).fill("") },
+    { slug: "lisbon",          title: "Lisbon",          story: true, layout: "masonry", intro: "", cover: "", coverPos: "17% 50%", coverZoom: 1.15, coverOrigin: "50% 0%", photos: Array(9).fill(""),
+      // Page colours: light pink, like the pastel house fronts.
+      colors: { bg: "#f4ddd6", ink: "#2e1d18", soft: "#5a3e36" } },
     { slug: "andalusia",       title: "Andalusia",       story: true, layout: "masonry", intro: "", cover: "11", coverPos: "51% 50%", coverZoom: 1.2, photos: Array(9).fill(""),
+      // Page colours: golden hour, the warm sunset gold of the photos.
+      colors: { bg: "#e9bf7c", ink: "#2e1a12", soft: "#4a2c20" },
       // First group: the header, then rows of two photos.
       rows: { "1_header": 2 } },
     { slug: "black-and-white", title: "Black and White", layout: "masonry", intro: "", cover: "DSC02635", coverPos: "0% 50%", photos: Array(9).fill(""),
+      // Page colours: white.
+      colors: { bg: "#ffffff", ink: "#2b2119", soft: "#5a4a3c" },
       // Photos per column (left, middle, right), top to bottom: dances and other moments alternate,
       // the vertical rider (DSC02854) in the middle.
       columns: [
