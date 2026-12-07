@@ -1,0 +1,127 @@
+"""Resize originals from portfolio_final/ into web-ready WebP files and write js/photos.js.
+
+Run from the project folder:   python3 tools/build_photos.py
+
+- Each gallery gets two sizes: a grid version (1600 px) and a full-screen version (2400 px).
+- Photos listed in home.slides (js/site-data.js) also get a 3840 px version for 4K screens.
+- Photo metadata (EXIF, including GPS location) is NOT copied to the web files.
+- Already converted photos are skipped, so re-running after adding photos is fast.
+- Delete photos/<gallery>/ to force a rebuild of that gallery.
+"""
+import json
+import os
+import re
+import shutil
+import zlib
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "portfolio_final"
+OUT = ROOT / "photos"
+
+# Source folder (inside portfolio_final) -> gallery slug used on the site.
+FOLDERS = {
+    "stories/zambia": "zambia",
+    "marocco/sahara": "sahara",
+    "marocco": "morocco",
+    "stories/andalucia": "andalusia",
+    "stories/lisboa": "lisbon",
+    "stories/prague": "prague",
+    "black and white": "black-and-white",
+    "portraits": "portraits",
+    "nature": "nature",
+}
+SIZES = {"t": (1600, 86), "f": (2400, 88)}  # suffix: (longest edge px, WebP quality)
+BIG = (3840, 90)  # extra-sharp version, only for the home page slides (home.slides in js/site-data.js)
+EXTS = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff"}
+
+
+def ver(src):
+    """Short tag from the original's name, size and date, plus the quality settings."""
+    st = src.stat()
+    return format(zlib.crc32(f"{src.name}{st.st_size}{st.st_mtime_ns}{SIZES}".encode()), "x")
+
+
+def natural(p):
+    """Sort 1, 2, 10 (not 1, 10, 2): numbers in file names are compared as numbers."""
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", p.stem)]
+
+
+def slide_names():
+    """The "gallery/file" entries of home.slides in js/site-data.js."""
+    text = (ROOT / "js" / "site-data.js").read_text(encoding="utf-8")
+    m = re.search(r"slides:\s*\[([^\]]*)\]", text)
+    return {x.lower() for x in re.findall(r'"([^"]+)"', m.group(1))} if m else set()
+
+
+def convert(job):
+    src, dst_base, big = job
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        w, h = im.size
+        for suffix, (edge, q) in {**SIZES, **({"x": BIG} if big else {})}.items():
+            dst = dst_base.with_name(f"{dst_base.name}-{suffix}.webp")
+            if dst.exists():
+                continue
+            copy = im.copy()
+            copy.thumbnail((edge, edge), Image.LANCZOS)
+            copy.save(dst, "WEBP", quality=q, method=6)
+        im.thumbnail((SIZES["f"][0],) * 2)
+        return im.size
+
+
+def main():
+    if not SRC.is_dir():
+        sys.exit(f"Missing {SRC}")
+    stamp = OUT / ".settings"
+    if stamp.exists() and stamp.read_text() != repr(SIZES):
+        for folder_slug in FOLDERS.values():
+            shutil.rmtree(OUT / folder_slug, ignore_errors=True)  # size/quality changed: rebuild all galleries
+    jobs, plan, slides = [], {}, slide_names()
+    for folder, slug in FOLDERS.items():
+        d = SRC / folder
+        files = sorted((p for p in d.iterdir() if p.suffix.lower() in EXTS and not p.name.startswith("._")), key=natural) if d.is_dir() else []
+        out = OUT / slug
+        sources = OUT / slug / ".sources"
+        listing = "\n".join(f"{f.name} {f.stat().st_size} {f.stat().st_mtime_ns}" for f in files)
+        if out.exists() and (not sources.exists() or sources.read_text() != listing):
+            shutil.rmtree(out)  # photos added, removed, renamed or reordered: rebuild this gallery
+        out.mkdir(parents=True, exist_ok=True)
+        sources.write_text(listing)
+        plan[slug] = []
+        for i, f in enumerate(files, 1):
+            base = out / f"{i:02d}"
+            big = f"{slug}/{f.stem}".lower() in slides
+            if not big:
+                base.with_name(f"{base.name}-x.webp").unlink(missing_ok=True)  # no longer a slide
+            jobs.append((f, base, big))
+            plan[slug].append((base, f.stem, f, big))
+        print(f"{slug:16} {len(files):3} photos  <- {folder}")
+
+    with ProcessPoolExecutor() as pool:
+        sizes = dict(zip((b for _, b, _ in jobs), pool.map(convert, jobs)))
+
+    data = {
+        slug: [
+            # ?v= changes whenever the original changes, so browsers never show an old cached copy.
+            {"n": name, "t": f"photos/{slug}/{b.name}-t.webp?v={ver(src)}", "f": f"photos/{slug}/{b.name}-f.webp?v={ver(src)}", "w": sizes[b][0], "h": sizes[b][1],
+             **({"x": f"photos/{slug}/{b.name}-x.webp?v={ver(src)}"} if big else {})}
+            for b, name, src, big in bases
+        ]
+        for slug, bases in plan.items()
+    }
+    (ROOT / "js" / "photos.js").write_text(
+        "// Generated by tools/build_photos.py. Do not edit by hand; re-run the script instead.\n"
+        f"window.PHOTOS = {json.dumps(data, indent=1)};\n"
+    )
+    stamp.write_text(repr(SIZES))
+    total = sum(f.stat().st_size for f in OUT.rglob("*.webp"))
+    print(f"\nDone: {len(jobs)} photos, web files total {total / 1e6:.0f} MB")
+
+
+if __name__ == "__main__":
+    main()

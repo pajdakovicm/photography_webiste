@@ -1,0 +1,21 @@
+# Full-size original photos (1.5 GB). The site only uses the web versions in photos/,
+# made from these by tools/build_photos.py. Keep the originals on your computer or in a backup.
+portfolio_final/
+
+# Reference screenshots, not part of the site
+reference/
+
+# Build bookkeeping for tools/build_photos.py (only needed on this computer)
+photos/**/.sources
+photos/.settings
+
+# Python cache
+__pycache__/
+*.pyc
+
+# System files from Windows and macOS
+*:Zone.Identifier
+._*
+.DS_Store
+Thumbs.db
+desktop.ini
