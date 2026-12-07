@@ -48,12 +48,15 @@
   const homeCover = S.home.cover || wide[0];
   const cat = (slug) => S.categories.find((c) => c.slug === slug);
   // slides: ["morocco/13_header", ...]: gallery slug and file name (or a direct image path).
-  const heroSlides = (S.home.slides || []).map((s) => {
-    if (/\.(webp|jpe?g|png)/i.test(s)) return s;
+  // Each entry: "gallery/file", or { photo: "gallery/file", focus: "40% 50%" } to choose which part
+  // stays visible on tall phone screens (left↔right, top↔bottom).
+  const heroSlides = (S.home.slides || []).map((entry) => {
+    const s = typeof entry === "string" ? entry : entry.photo, focus = typeof entry === "object" ? entry.focus : "";
+    if (/\.(webp|jpe?g|png)/i.test(s)) return { p: s, focus };
     const [slug, n] = [s.slice(0, s.lastIndexOf("/")), s.slice(s.lastIndexOf("/") + 1)];
     const p = cat(slug) && cat(slug).photos.find((x) => x && key(x.n) === key(n));
     if (!p) console.warn(`home slides: no photo "${s}"`);
-    return p;
+    return p && { p, focus };
   }).filter(Boolean);
   // Crossfades the opening photos (pauses while the tab is hidden).
   function heroShow(box) {
@@ -186,7 +189,7 @@
       const h = S.home;
       main.innerHTML = `
         <section class="hero">
-          <div class="hero-bg"><div class="slide on">${pic(homeCover, "", true, S.home.coverLarge)}</div>${heroSlides.map((p) => `<div class="slide">${typeof p === "object" && p.x ? pic(p.f, "", true, p.x) : pic(p, "", true)}</div>`).join("")}</div>
+          <div class="hero-bg"><div class="slide on"${S.home.coverFocus ? ` style="--focus:${esc(S.home.coverFocus)}"` : ""}>${pic(homeCover, "", true, S.home.coverLarge)}</div>${heroSlides.map(({ p, focus }) => `<div class="slide"${focus ? ` style="--focus:${esc(focus)}"` : ""}>${typeof p === "object" && p.x ? pic(p.f, "", true, p.x) : pic(p, "", true)}</div>`).join("")}</div>
           <div class="hero-content">
             <h1 class="sr-only">${esc(S.name)}</h1>
             <nav class="display hero-cats" aria-label="Categories">

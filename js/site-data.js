@@ -22,6 +22,7 @@ window.SITE = {
   home: {
     cover: "photos/home/cover.webp",     // full-screen photo at the top (use a large "-f" file)
     coverLarge: "photos/home/cover-3840.webp", // sharper version for 4K screens ("" = none)
+    coverFocus: "75% 50%",               // on phones: keep the man on the dunes in view (left↔right, top↔bottom)
     // More photos that fade in after the cover, one by one, in this order: "gallery/file name".
     // Leave the list empty for a single still photo.
     slides: ["morocco/13_header", "andalusia/6_header", "zambia/1_header", "nature/1_header"],
