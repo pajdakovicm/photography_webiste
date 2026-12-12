@@ -48,10 +48,12 @@ window.SITE = {
 
   about: {
     photo: "photos/about/me.webp?v=1796598076",
-    title: "Hello, I'm Marija",
+    title: "About me",
+    // All paragraphs are shown at the same (larger) size.
     paragraphs: [
-      "Write your story here: how you started, what you photograph and what people can expect when working with you.",
-      "A second paragraph can talk about your approach, where you are based and where you travel.",
+      "Since the early years of high school, photography has been my constant companion, following me through different periods of life, countries, cultures, and states of being. It has been a way for me to express my inner world while also capturing the auras and emotions of others. Fascinated not only by freezing a moment in time but also by preserving the raw emotions that fill it, I have always found my greatest inspiration in people.",
+      "My journey began with portrait photography and gradually expanded into documentary, travel, and street photography. The richness of cultures and traditions, together with the authentic essence of people, remains my deepest motivation for telling stories through images.",
+      "From Bosnia and Herzegovina, based in Prague, Czech Republic.",
     ],
   },
 
@@ -68,7 +70,7 @@ window.SITE = {
   // below: { 15: 12 } = with layout "masonry", file 15.jpg sits directly under file 12.jpg.
   // swap: [["119", "17"]] = files 119.jpg and 17.jpg change places.
   // columns: [[left...], [middle...], [right...]] = exactly which photos go in which column (like Black and White).
-  // colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" } = this gallery's own background, text and soft-text colours (like Zambia and Morocco).
+  // colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" } = this gallery's own background, text and soft-text colours (like Zambia and Morocco).
   // hidden: true = not in the menu or on the Work page (Sahara is shown inside Morocco instead).
   // include: ["sahara"] = add another gallery's photos as an extra group at the end (like Morocco).
   // chapters: ["First", "Second"] = subtitle above each group that starts with a header photo, in order (like Morocco).
@@ -78,12 +80,16 @@ window.SITE = {
   // "slug" is used in the URL (no spaces or accents). "intro" is an optional short text above the photos.
   categories: [
     { slug: "zambia",          title: "Zambia",          story: true, layout: "masonry", intro: "", cover: "3", coverPos: "16% 50%", photos: Array(9).fill(""),
-      // Page colours: wheat, like the Home, Work, About and Contact pages.
-      colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" } },
-    { slug: "sahara",          title: "Sahara",          story: true, hidden: true, intro: "", cover: "", photos: Array(9).fill("") },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" },
+      // Sub-story names: 1_header to 4, then 5_header on.
+      chapters: ["Mukuni Village", "Fragments"] },
+    { slug: "sahara",          title: "Sahara",          story: true, hidden: true, intro: "", cover: "", photos: Array(9).fill(""),
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" } },
     { slug: "morocco",         title: "Morocco",         story: true, layout: "masonry", below: { "119": "16" }, include: ["sahara"], intro: "", cover: "6", coverPos: "63% 50%", photos: Array(9).fill(""),
-      // Page colours: wheat, like the Home, Work, About and Contact pages.
-      colors: { bg: "#e6cf9f", ink: "#2b2119", soft: "#5a4a3c" },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" },
       // Subtitle above each group, in order: group 1 starts at 1_header, group 2 at 13_header,
       // group 3 is the Sahara gallery (include: ["sahara"]), with its photo 1 large. For a short line under a subtitle, write
       // { title: "Life in the desert", text: "Your text" } instead of just the words.
@@ -93,9 +99,10 @@ window.SITE = {
         "Berber family",
       ] },
     { slug: "prague",          title: "Prague",          story: true, layout: "masonry", intro: "", cover: "header_2", coverPos: "43% 50%", photos: Array(9).fill(""),
-      // Page colours: white, which suits the cool winter river photos.
-      colors: { bg: "#ffffff", ink: "#2b2119", soft: "#5a4a3c" },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" },
       // Two groups: the river and its birds, then the streets. Each starts with its header photo.
+      chapters: ["Swan Lake", "Fragments"],
       order: [
         "header_1",
         "DSC01360", "DSC01394", "DSC01402", "DSC01465", "DSC01498",
@@ -104,16 +111,20 @@ window.SITE = {
         "DSC01673", "DSC01702",
       ] },
     { slug: "lisbon",          title: "Lisbon",          story: true, layout: "masonry", intro: "", cover: "", coverPos: "17% 50%", coverZoom: 1.15, coverOrigin: "50% 0%", photos: Array(9).fill(""),
-      // Page colours: light pink, like the pastel house fronts.
-      colors: { bg: "#f4ddd6", ink: "#2e1d18", soft: "#5a3e36" } },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" } },
     { slug: "andalusia",       title: "Andalusia",       story: true, layout: "masonry", intro: "", cover: "11", coverPos: "51% 50%", coverZoom: 1.2, photos: Array(9).fill(""),
-      // Page colours: golden hour, the warm sunset gold of the photos.
-      colors: { bg: "#e9bf7c", ink: "#2e1a12", soft: "#4a2c20" },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" },
+      // Sub-story names: the seafront (1_header to 5), then the golden light (6_header on).
+      chapters: ["Paseo Marítimo", "Golden"],
       // First group: the header, then rows of two photos.
       rows: { "1_header": 2 } },
     { slug: "black-and-white", title: "Black and White", layout: "masonry", intro: "", cover: "DSC02635", coverPos: "0% 50%", photos: Array(9).fill(""),
-      // Page colours: white.
-      colors: { bg: "#ffffff", ink: "#2b2119", soft: "#5a4a3c" },
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" },
+      // Sub-story names: the festival (1_header to DSC02939), then the mixed photos from last_header on.
+      chapters: ["Galichnik Wedding Festival", "Fragments"],
       // Photos per column (left, middle, right), top to bottom: dances and other moments alternate,
       // the vertical rider (DSC02854) in the middle.
       columns: [
@@ -121,7 +132,11 @@ window.SITE = {
         ["DSC02534", "DSC02635", "DSC02854", "DSC02746"],
         ["DSC02675", "DSC02939", "DSC02623", "DSC02857", "DSC02732"],
       ] },
-    { slug: "nature",          title: "Nature",          layout: "masonry", swap: [["5", "8"], ["6", "9"], ["7", "10"]], intro: "", cover: "9", coverPos: "61% 50%", photos: Array(9).fill("") },
-    { slug: "portraits",       title: "Portraits",       opening: true, layout: "masonry", below: { "15_old": 12 }, intro: "", cover: "11", coverPos: "50% 0%", photos: Array(9).fill("") },
+    { slug: "nature",          title: "Nature",          layout: "masonry", swap: [["5", "8"], ["6", "9"], ["7", "10"]], intro: "", cover: "9", coverPos: "61% 50%", photos: Array(9).fill(""),
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" } },
+    { slug: "portraits",       title: "Portraits",       opening: true, layout: "masonry", below: { "15_old": 12 }, intro: "", cover: "11", coverPos: "50% 0%", photos: Array(9).fill(""),
+      // Page colours: beige (lighter and less yellow than the Home, Work, About and Contact pages).
+      colors: { bg: "#f3ead9", ink: "#2b2119", soft: "#5a4a3c" } },
   ],
 };

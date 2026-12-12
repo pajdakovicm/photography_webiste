@@ -139,7 +139,7 @@
   const contactBand = (title, text, tag = "h2") => `
     <section class="band contact-band"><div class="wrap split">
       <div class="reveal">
-        <${tag} class="h-lg">${esc(title)}</${tag}>
+        <${tag} class="h-lg contact-title">${esc(title)}</${tag}>
         <p class="small">${esc(text)}</p>
         <dl class="small">
           <dt>Email</dt><dd><a class="u" href="mailto:${esc(S.email)}">${esc(S.email)}</a></dd>
@@ -270,22 +270,20 @@
     },
 
     about() {
-      const [first, ...rest] = S.about.paragraphs;
       main.innerHTML = `
         <section class="about-top"><div class="wrap split">
           <div class="reveal">
             <h1 class="h-xl">${esc(S.about.title)}</h1>
-            ${first ? `<p class="lead">${esc(first)}</p>` : ""}
-            ${rest.map((p) => `<p class="small">${esc(p)}</p>`).join("")}
+            ${S.about.paragraphs.map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
           </div>
           <div class="frame r-about reveal">${pic(S.about.photo, S.name)}</div>
         </div></section>
-        ${contactBand("Let's create something together", "Tell me a little about what you have in mind: the date, the place and the kind of photos you'd love. I'll get back to you soon.")}`;
+        ${contactBand("Let's get in touch", "Tell me a little about what you have in mind. I'll get back to you soon.")}`;
       wireForm();
     },
 
     contact() {
-      main.innerHTML = contactBand("Let's talk", "Tell me a little about what you have in mind: the date, the place and the kind of photos you'd love. I'll get back to you soon.", "h1");
+      main.innerHTML = contactBand("Let's get in touch", "Tell me a little about what you have in mind. I'll get back to you soon.", "h1");
       wireForm();
     },
   };
@@ -362,15 +360,18 @@
       cols = count();
       // Each header starts a new group: the header plus the photos up to the next header.
       const groups = [];
-      let part = [], per = 0;
+      const headers = photos.filter(isHeader).length;
+      let part = [], per = 0, seen = 0;
       const flush = () => { if (part.length) groups[groups.length - 1].html += per ? rowWall(part, per) : wall(part); part = []; };
       photos.forEach((p, i) => {
         if (isHeader(p) || !groups.length) { flush(); groups.push({ html: "" }); per = Number(p && rowsBy[String(p.n)]) || 0; }
         // chapters: a list in group order (["…", "…"] or [{ title, text }]), or keyed by header file name
         const raw = isHeader(p) && (Array.isArray(chapters) ? chapters[groups.length - 1] : chapters[String(p.n)]);
         const ch = typeof raw === "string" ? { title: raw } : raw;
-        if (ch && (ch.title || ch.text)) groups[groups.length - 1].html += `<div class="m-chapter">${ch.title ? ticker(ch.title) : ""}${ch.text ? `<p class="small">${esc(ch.text)}</p>` : ""}</div>`;
-        if (isHeader(p)) groups[groups.length - 1].html += `<div class="m-wide">${button(i, "", true)}</div>`;
+        if (isHeader(p)) seen++;
+        // Chapter name sits on the header photo, with "02 / 03" above it (count of header photos).
+        const over = ch && (ch.title || ch.text) ? `<div class="m-over"><p class="m-num">${String(seen).padStart(2, "0")} / ${String(headers).padStart(2, "0")}</p>${ch.title ? `<h2 class="m-title">${esc(ch.title)}</h2>` : ""}${ch.text ? `<p class="m-text">${esc(ch.text)}</p>` : ""}</div>` : "";
+        if (isHeader(p)) groups[groups.length - 1].html += `<div class="m-wide${over ? " has-title" : ""}">${button(i, "", true)}${over}</div>`;
         else part.push(i);
       });
       flush();
