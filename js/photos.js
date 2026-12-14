@@ -661,39 +661,25 @@ window.PHOTOS = {
    "h": 1600
   },
   {
-   "n": "z_DSC01081",
-   "t": "photos/black-and-white/17-t.webp?v=f78ae7f8",
-   "f": "photos/black-and-white/17-f.webp?v=f78ae7f8",
-   "w": 2400,
-   "h": 1600
-  },
-  {
    "n": "z_DSC01296",
-   "t": "photos/black-and-white/18-t.webp?v=97c82a3f",
-   "f": "photos/black-and-white/18-f.webp?v=97c82a3f",
+   "t": "photos/black-and-white/17-t.webp?v=97c82a3f",
+   "f": "photos/black-and-white/17-f.webp?v=97c82a3f",
    "w": 2400,
    "h": 1600
   },
   {
    "n": "z_DSC01756",
-   "t": "photos/black-and-white/19-t.webp?v=ecda5cca",
-   "f": "photos/black-and-white/19-f.webp?v=ecda5cca",
+   "t": "photos/black-and-white/18-t.webp?v=ecda5cca",
+   "f": "photos/black-and-white/18-f.webp?v=ecda5cca",
    "w": 1600,
    "h": 2400
   },
   {
    "n": "z_DSC01783",
-   "t": "photos/black-and-white/20-t.webp?v=38f305b9",
-   "f": "photos/black-and-white/20-f.webp?v=38f305b9",
+   "t": "photos/black-and-white/19-t.webp?v=38f305b9",
+   "f": "photos/black-and-white/19-f.webp?v=38f305b9",
    "w": 2400,
    "h": 1600
-  },
-  {
-   "n": "zz_DSC01082",
-   "t": "photos/black-and-white/21-t.webp?v=5b3bec2e",
-   "f": "photos/black-and-white/21-f.webp?v=5b3bec2e",
-   "w": 2400,
-   "h": 1736
   }
  ],
  "portraits": [
