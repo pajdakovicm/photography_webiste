@@ -661,16 +661,23 @@ window.PHOTOS = {
    "h": 1600
   },
   {
+   "n": "z_DSC01296",
+   "t": "photos/black-and-white/17-t.webp?v=97c82a3f",
+   "f": "photos/black-and-white/17-f.webp?v=97c82a3f",
+   "w": 2400,
+   "h": 1600
+  },
+  {
    "n": "z_DSC01756",
-   "t": "photos/black-and-white/17-t.webp?v=ecda5cca",
-   "f": "photos/black-and-white/17-f.webp?v=ecda5cca",
+   "t": "photos/black-and-white/18-t.webp?v=ecda5cca",
+   "f": "photos/black-and-white/18-f.webp?v=ecda5cca",
    "w": 1600,
    "h": 2400
   },
   {
    "n": "z_DSC01783",
-   "t": "photos/black-and-white/18-t.webp?v=38f305b9",
-   "f": "photos/black-and-white/18-f.webp?v=38f305b9",
+   "t": "photos/black-and-white/19-t.webp?v=38f305b9",
+   "f": "photos/black-and-white/19-f.webp?v=38f305b9",
    "w": 2400,
    "h": 1600
   }
