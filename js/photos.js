@@ -526,30 +526,23 @@ window.PHOTOS = {
    "h": 1600
   },
   {
-   "n": "DSC01673",
-   "t": "photos/prague/11-t.webp?v=d6ff981c",
-   "f": "photos/prague/11-f.webp?v=d6ff981c",
-   "w": 2400,
-   "h": 1600
-  },
-  {
    "n": "DSC01702",
-   "t": "photos/prague/12-t.webp?v=4c14cb50",
-   "f": "photos/prague/12-f.webp?v=4c14cb50",
+   "t": "photos/prague/11-t.webp?v=4c14cb50",
+   "f": "photos/prague/11-f.webp?v=4c14cb50",
    "w": 2400,
    "h": 1600
   },
   {
    "n": "header_1",
-   "t": "photos/prague/13-t.webp?v=f70002b5",
-   "f": "photos/prague/13-f.webp?v=f70002b5",
+   "t": "photos/prague/12-t.webp?v=f70002b5",
+   "f": "photos/prague/12-f.webp?v=f70002b5",
    "w": 2400,
    "h": 1600
   },
   {
    "n": "header_2",
-   "t": "photos/prague/14-t.webp?v=46b9919d",
-   "f": "photos/prague/14-f.webp?v=46b9919d",
+   "t": "photos/prague/13-t.webp?v=46b9919d",
+   "f": "photos/prague/13-f.webp?v=46b9919d",
    "w": 2400,
    "h": 1600
   }
